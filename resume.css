@@ -1,0 +1,267 @@
+:root {
+  --bg: #f7f9fe;
+  --surface: #fff;
+  --ink: #0e2040;
+  --copy: #445775;
+  --subtle: #627792;
+  --accent: #1766ef;
+  --border: #e0e8f3;
+  --chip: #f1f5fb;
+  --shadow: 0 5px 18px rgba(35,74,124,.04);
+  --sky: #afd9ff;
+  --scene: url(day.png);
+  --header: 82px;
+  color-scheme: light;
+  scroll-padding-top: var(--header);
+}
+:root[data-theme=night] {
+  --bg: #0d1427;
+  --surface: #15213a;
+  --ink: #f2f6ff;
+  --copy: #c2d0ea;
+  --subtle: #a0b1d0;
+  --accent: #87c3ff;
+  --border: #283957;
+  --chip: #233354;
+  --sky: #121e3c;
+  --scene: url(night.png);
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,p,ul { margin: 0 }
+a { text-decoration: none; color: inherit }
+button { background: transparent; padding: 0; font: inherit; border: 0; color: inherit; cursor: pointer }
+svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.9; flex-shrink: 0 }
+.symbols { display: none }
+.arrow { width: 16px; height: 16px }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px }
+.wrap { width: min(82%, 1192px); margin-inline: auto }
+header { position: fixed; z-index: 5; inset: 0 0 auto; transition: background .2s }
+header:is(.fixed,.open) {
+  background: color-mix(in srgb, var(--surface) 93%, transparent);
+  box-shadow: 0 1px 0 var(--border);
+  backdrop-filter: blur(18px);
+}
+.bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: var(--header) }
+.brand, nav, .actions, button, .github, .button, .buttons, .more, .role, h1, h2, h3, .title-row, .contacts a, .contacts div, footer, .top {
+  display: flex; align-items: center;
+}
+.brand { width: fit-content; gap: 10px; font-size: 23px; font-weight: 800; line-height: 1; letter-spacing: -.8px }
+.brand img, .scene, i, .cover { image-rendering: pixelated }
+nav { gap: clamp(30px, 3.4vw, 62px); font-size: 16px; font-weight: 550 }
+nav a { position: relative; padding: 9px 0 }
+nav a[aria-current], nav a:hover, button:hover, .contacts a:hover, .more:hover, .top:hover { color: var(--accent) }
+nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 22px; margin-left: -11px; height: 3px; background: currentColor; border-radius: 4px }
+.actions { justify-self: end; gap: 15px }
+button { width: 40px; height: 40px; justify-content: center; border-radius: 10px }
+#theme svg { width: 23px; height: 23px }
+.github { gap: 9px; font-weight: 600; font-size: 15px; padding: 8px 15px; background: #101e36; color: white; border-radius: 11px }
+.github:hover { background: #1a345c }
+.github .arrow { width: 14px; height: 14px }
+#menu, .online { display: none }
+
+/* Keep the lettering separate from the landscape at every size. */
+#home { background: var(--sky); position: relative; display: grid; align-items: center; min-height: clamp(565px, 44.5vw, 810px) }
+.scene { position: absolute; inset: 0; background: var(--scene) center bottom / 100% 100% no-repeat }
+.intro { position: relative; padding: 100px 0 117px }
+h1 { font-size: clamp(52px, 4.75vw, 84px); line-height: 1.25; font-weight: 800; letter-spacing: -.035em }
+.name { color: var(--accent); margin-left: .08em }
+.wave { margin-left: .25em; font-size: .78em; transform-origin: bottom right }
+.role { margin-top: 14px; font-size: clamp(25px, 2.1vw, 38px); font-weight: 650; letter-spacing: .03em; line-height: 1.4 }
+.role span { font-size: .64em; color: var(--copy); font-weight: 500; margin-left: 18px; padding-left: 18px; border-left: 2px solid #8faac08a; line-height: 1; letter-spacing: .005em }
+.intro p { margin: 21px 0 32px; font-size: clamp(16px, 1.2vw, 21px); line-height: 1.95; color: var(--copy); font-weight: 450; max-width: 47vw }
+.buttons { gap: 16px }
+.button { height: 50px; justify-content: center; padding: 0 25px; gap: 10px; font-size: 16px; font-weight: 600; border-radius: 12px; transition: transform .2s, box-shadow .2s }
+.primary { background: #1465ee; color: white; box-shadow: 0 5px 14px #296ce731 }
+.secondary { border: 1px solid #96aec286; background: color-mix(in srgb, var(--surface) 74%, transparent); box-shadow: 0 3px 6px #31569707 }
+.button:hover { transform: translateY(-2px); box-shadow: 0 5px 16px #2050a92f }
+[data-theme=night] .intro p, [data-theme=night] .role span { color: #e7f2ff }
+[data-theme=night] .scene { background-image: linear-gradient(90deg, #07132e75, #07132e46 42%, transparent 61%),var(--scene) }
+[data-theme=night] .github { background: #263957 }
+.block { padding-top: clamp(48px, 4.3vw, 74px) }
+h2 { gap: 16px; line-height: 1.25; font-size: clamp(27px, 2vw, 35px); font-weight: 700 }
+h2::before { content: ""; width: 6px; height: .95em; background: var(--accent); border-radius: 2px }
+small { font: 600 13px/1.2 ui-monospace, Menlo, Consolas, monospace; color: var(--subtle); letter-spacing: .1em; margin-top: 6px }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(15px, 1.6vw, 25px); margin-top: 26px }
+.skills { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.skills article, .projects a, .contacts div {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden;
+}
+article { padding: clamp(20px, 1.8vw, 30px) }
+h3 { gap: 14px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 650; line-height: 1.5 }
+i { width: 43px; height: 43px; display: block; flex-shrink: 0; background: url(skills.png) 0 0/400% no-repeat }
+.skills article:nth-child(2) i { background-position: 33.333% 0 }
+.skills article:nth-child(3) i { background-position: 66.667% 0 }
+.skills article:nth-child(4) i { background-position: 100% 0 }
+ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 20px; padding: 0 }
+li { font-size: 14px; font-weight: 500; line-height: 1.5; padding: 4px 10px; color: var(--copy); background: var(--chip); border-radius: 7px }
+.title-row, .projects h3, footer { justify-content: space-between }
+.more, .top { gap: 6px; color: var(--copy); font-size: 15px; font-weight: 500 }
+.projects a { display: flex; flex-direction: column; transition: transform .22s, box-shadow .22s }
+.projects a:hover { transform: translateY(-4px); box-shadow: 0 9px 24px #2e60a819 }
+.cover { width: 100%; aspect-ratio: 2.65; background: url(projects.png) 0/300% no-repeat }
+.projects a:nth-child(2) .cover { background-position: 50% }
+.projects a:nth-child(3) .cover { background-position: 100% }
+.projects article { flex: 1; display: flex; flex-direction: column }
+.projects h3 svg { color: var(--subtle) }
+.projects a:hover h3 { color: var(--accent) }
+.projects p { flex: 1; font-size: 15px; color: var(--copy); line-height: 1.85; margin-top: 12px }
+.contacts div { justify-content: space-between; padding: 16px 22px; font-weight: 500 }
+.contacts a { gap: 14px; min-height: 40px }
+.contacts a svg:first-child { color: var(--accent) }
+.contacts div:last-child a { flex: 1 }
+.contacts .arrow { margin-left: auto }
+.contacts button,.contacts .arrow { color: var(--subtle) }
+.contacts button:hover { background: var(--chip); color: var(--accent) }
+.contacts button svg { width: 17px }
+footer { border-top: 1px solid var(--border); margin-top: 64px; padding-block: 28px 36px; font-size: 14px; color: var(--subtle) }
+#notice:not(:empty) { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 8px 18px; border-radius: 9px }
+@media (min-width: 1821px) {
+  #home { min-height: 44.5vw }
+  .wrap { width: 72%; max-width: 1550px }
+  .intro p { max-width: 720px }
+}
+@media (max-width: 1220px) {
+  .wrap { width: 88% }
+  .scene { background-size: cover; background-position: 58% bottom }
+  .intro p { max-width: 49vw }
+  .contacts div { padding: 13px }
+  .contacts a { font-size: 15px; gap: 9px }
+  .intro p br { display: none }
+  .skills article { padding: 18px }
+  li { font-size: 13px; padding: 4px 8px }
+}
+@media (max-width: 1050px) {
+  .wrap { width: 91% }
+  #home { min-height: 532px }
+  .scene { top: auto; height: 48.22vw; background-size: 112% 100%; background-position: 54% bottom; mask-image: linear-gradient(transparent,black 22%) }
+  .intro { padding-block: 110px 128px }
+  .intro p { max-width: 50vw; font-size: 15px; margin-block: 15px 24px }
+  .skills { grid-template-columns: repeat(2,1fr) }
+  .skills article { padding: 22px }
+  nav { gap: 24px }
+  .contacts div { padding: 10px }
+  .contacts a { font-size: 14px; gap: 7px }
+  .contacts button { width: 30px }
+  .projects article { padding: 17px }
+  .projects ul { gap: 5px }
+}
+@media (max-width: 850px) {
+  :root { --header: 68px }
+  .wrap { width: 89% }
+  .bar { display: flex; justify-content: space-between }
+  .brand { font-size: 21px; gap: 7px }
+  .brand img { width: 36px; height: 36px }
+  .actions { gap: 3px }
+  #menu { display: flex }
+  nav { display: none; position: absolute; inset: 100% 0 auto; background: var(--surface); box-shadow: 0 12px 20px #19274516; gap: 0; padding-bottom: 10px }
+  .open nav { display: grid; text-align: center }
+  nav a[aria-current]::after { display: none }
+  .github { color: var(--ink); width: 40px; height: 40px; justify-content: center; padding: 0 }
+  .actions .github, [data-theme=night] .actions .github { background: transparent }
+  .github span, .github .arrow { display: none }
+  .role { font-size: 22px }
+  .role span { font-size: 13px; margin-left: 12px; padding-left: 12px }
+  h1 { font-size: 43px }
+  .intro { padding-block: 112px 125px }
+  .intro p { max-width: 48vw }
+  .button { height: 46px; padding: 0 20px; font-size: 15px }
+  .projects,.contacts { grid-template-columns: 1fr }
+  .projects a { display: grid; grid-template-columns: 32% auto }
+  .cover { height: 100%; aspect-ratio: auto; background-size: 300% 100% }
+  .projects article { padding: 22px }
+  .contacts div { padding: 13px 20px }
+  .contacts a { gap: 13px; font-size: 16px }
+}
+@media (max-width: 700px) {
+  :root { --sky: #d1ebff }
+  #home { display: flex; flex-direction: column; align-items: stretch; background: linear-gradient(var(--sky),#ebf7ff 32%,#def1ff 68%); min-height: 0 }
+  [data-theme=night] #home { background: linear-gradient(#111e3c, #273d77 68%) }
+  .scene { order: 1; position: relative; margin-top: -9vw; height: min(75vw, 390px); background-size: auto 100%; background-position: right bottom; mask-image: linear-gradient(transparent,black 26%) }
+  .intro { text-align: center; padding-block: 103px 0; z-index: 1 }
+  h1, .role, .buttons { justify-content: center }
+  h1 { font-size: clamp(34px,9.4vw,52px) }
+  .role { font-size: clamp(18px,4.9vw,25px); margin-top: 11px }
+  .intro p { max-width: 410px; margin: 16px auto 22px; font-size: 15px; line-height: 1.85; text-wrap: balance }
+  .grid { margin-top: 20px; gap: 13px }
+  .block { padding-top: 38px }
+  h2 { font-size: 24px; gap: 11px }
+  small { font-size: 11px; margin-top: 4px }
+  .more { font-size: 13px }
+  .skills article { padding: 16px 13px }
+  .skills h3 { font-size: 16px; gap: 7px }
+  i { width: 32px; height: 32px }
+  ul { margin-top: 14px; gap: 6px }
+  li { font-size: 12px; padding: 3px 6px }
+  .projects a { display: flex }
+  .cover { height: auto; aspect-ratio: 2.65 }
+  footer { margin-top: 40px }
+}
+@media (max-width: 390px) {
+  .wrap { width: 91% }
+  .brand { font-size: 19px }
+  .skills article { padding-inline: 10px }
+  .skills h3 { font-size: 15px; gap: 6px }
+  .role span { font-size: 12px }
+  .skills { gap: 9px }
+  .button { padding-inline: 17px }
+  .intro p { font-size: 14px }
+}
+@media (max-width: 350px) {
+  .skills { grid-template-columns: 1fr }
+  .contacts a { font-size: 14px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .wave { animation: hello 1s ease-in-out .4s 2 }
+  @keyframes hello { 25%,75% { transform: rotate(14deg) } 50% { transform: rotate(-6deg) } }
+}
+
+@page { size: A4; margin: 14mm 16mm }
+@media print {
+  :root, :root[data-theme=night] {
+    --bg: white; --surface: white; --ink: #10213e; --copy: #30405a; --accent: #1463ce;
+    --subtle: #526686; --border: #dae4f4; --chip: #f0f5fc; color-scheme: light;
+    print-color-adjust: exact;
+  }
+  header, .buttons, .hello, .wave, .scene, .cover, .more, .top, .contacts button, #notice, footer span { display: none }
+  .wrap { width: 100% }
+  #home,[data-theme=night] #home { display: block; background: none; min-height: auto }
+  .intro { padding: 0; text-align: left; position: relative; border-top: 4px solid var(--accent) }
+  .intro::before { content: ""; position: absolute; right: 0; top: 19px; width: 85px; height: 85px; background: url(avatar.png) center/contain no-repeat; image-rendering: pixelated }
+  h1 { font-size: 36px; margin-top: 18px; justify-content: start }
+  .name { color: var(--ink); margin: 0 }
+  .role { margin-top: 6px; font-size: 21px; justify-content: start }
+  .role span, [data-theme=night] .role span { color: var(--copy); font-size: 15px }
+  .intro p, [data-theme=night] .intro p { font-size: 15px; max-width: none; margin: 15px 0 0; line-height: 1.8; color: var(--copy) }
+  .intro p br { display: inline }
+  .block { padding-top: 30px }
+  h2 { font-size: 21px; gap: 10px }
+  h2::before { width: 4px }
+  small { font-size: 12px; margin-top: 3px }
+  .grid { display: block; margin-top: 12px }
+  .skills article, .projects a, .contacts div { background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0 }
+  .skills article { display: flex; align-items: center; padding: 6px 0 }
+  .skills h3 { width: 165px; font-size: 15px; gap: 9px }
+  i { width: 25px; height: 25px }
+  ul, .projects ul { gap: 6px; margin: 0 }
+  li { padding: 2px 8px; font-size: 13px; border-radius: 4px }
+  .projects a { display: block; border-bottom: 1px solid var(--border); margin-top: 17px; padding-bottom: 17px }
+  .projects article { display: grid; grid-template-columns: auto auto; align-items: center; padding: 0 }
+  .projects h3 { font-size: 17px; justify-content: flex-start; gap: 8px }
+  .projects h3 svg { width: 15px }
+  .projects p { grid-column: 1/-1; grid-row: 2; margin-top: 6px; font-size: 15px; line-height: 1.8; text-wrap: pretty }
+  .projects ul { justify-content: flex-end }
+  .contacts { display: flex; justify-content: space-between }
+  .contacts a { gap: 8px; font-size: 14px; min-height: 25px }
+  .contacts svg { width: 17px }
+  footer { justify-content: flex-start; margin-top: 10px; padding: 0; border: 0 }
+  .online { display: block; font: 14px/1.8 Menlo, monospace; color: var(--accent) }
+}
