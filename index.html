@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>王伟 · 全栈开发工程师 | WeiBegins</title>
-  <meta name="description" content="王伟的个人简历与开源项目。使用 Vue、React 开发 Web 应用，也做小程序和鸿蒙应用，后端技术栈包括 Node.js、Go 和 MySQL。">
+  <meta name="description" content="王伟，常驻山西太原的全栈开发工程师。在罗克佳华参与智慧园区、智慧环保和智慧城市项目，具备团队管理、独立开发、服务器部署和 AI 应用开发经验。">
   <link rel="canonical" href="https://weibegins.github.io/">
   <meta property="og:title" content="王伟 · 全栈开发工程师">
   <meta property="og:image" content="https://weibegins.github.io/day.png">
@@ -14,8 +14,8 @@
       if (localStorage.getItem('theme') === 'night') document.documentElement.dataset.theme = 'night';
     } catch {}
   </script>
-  <link rel="stylesheet" href="resume.css">
-  <script defer src="resume.js"></script>
+  <link rel="stylesheet" href="resume.css?v=2">
+  <script defer src="resume.js?v=2"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -29,32 +29,44 @@
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="M3 4a2 2 0 0 1 2-2h3l2 6-3 2c1 3 4 6 7 7l2-3 6 2v3a2 2 0 0 1-2 2C11 21 3 13 3 4Z"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0m-10 1v3"/></symbol>
+    <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
   </svg>
+  <a class="skip" href="#home">跳至正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#home"><img src="avatar.png" width="42" height="42" alt="">WeiBegins</a>
+      <a class="brand" href="#home"><img src="avatar.png" width="40" height="40" alt="">WeiBegins</a>
       <nav id="nav" aria-label="主导航">
         <a href="#home" aria-current="location">首页</a>
+        <a href="#experience">个人履历</a>
+        <a href="#projects">项目经历</a>
         <a href="#skills">技术栈</a>
-        <a href="#projects">精选项目</a>
         <a href="#contact">联系我</a>
       </nav>
       <div class="actions">
-        <button id="theme" aria-label="切换至夜间模式"><svg><use href="#moon"/></svg></button>
         <a class="github" href="https://github.com/weibegins" target="_blank" rel="noopener" aria-label="GitHub 个人主页">
           <svg><use href="#github"/></svg><span>GitHub</span><svg class="arrow"><use href="#out"/></svg>
         </a>
-        <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button id="theme" aria-label="切换至夜间模式"><svg><use href="#moon"/></svg></button>
+        <button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg><use href="#bars"/></svg></button>
       </div>
     </div>
   </header>
-  <main>
+  <main class="wrap">
     <section id="home" aria-labelledby="name">
-      <div class="scene"></div>
-      <div class="wrap intro">
-        <h1 id="name"><span class="hello">你好，我是</span><span class="name">王伟</span><span class="wave" aria-hidden="true">👋</span></h1>
-        <div class="role">全栈开发工程师 <span lang="en">Full Stack Developer</span></div>
-        <p>用 Vue 和 React 开发 Web 应用，也写小程序和鸿蒙应用。<br>用 Node.js 和 Go 构建后端服务，用 MySQL 管理数据。</p>
+      <div class="scene" aria-hidden="true"><i class="pixel heart"></i></div>
+      <div class="intro">
+        <h1 id="name"><span class="greeting">你好，我是</span><span class="name">王伟</span><i class="pixel spark" aria-hidden="true"></i></h1>
+        <p class="role">全栈开发工程师<span lang="en">Full Stack Developer</span></p>
+        <ul class="facts">
+          <li><svg><use href="#pin"/></svg>山西 · 太原</li>
+          <li><svg><use href="#case"/></svg>12 年开发经验</li>
+          <li><i></i>在职，一个月可到岗</li>
+        </ul>
+        <p class="bio">我在罗克佳华开发智慧园区、智慧环保和智慧城市应用。<br>带过研发团队，也能独立完成产品开发和服务器部署。</p>
         <div class="buttons">
           <a class="button primary" href="Wang-Wei.pdf" download="王伟-全栈开发工程师.pdf"><svg><use href="#download"/></svg>下载简历</a>
           <a class="button secondary" href="#contact"><svg><use href="#mail"/></svg>联系我</a>
@@ -62,64 +74,129 @@
       </div>
     </section>
 
-    <section id="skills" class="wrap block">
-      <h2>技术栈 <small>TECH STACK</small></h2>
-      <div class="grid skills">
+    <div id="experience" class="history">
+      <section class="panel work" aria-labelledby="work-title">
+        <h2 id="work-title"><i class="pixel" aria-hidden="true"></i>工作经历<small lang="en">Experience</small></h2>
+        <ol class="timeline">
+          <li>
+            <div class="job">
+              <h3>罗克佳华科技集团股份有限公司</h3>
+              <p class="period"><time datetime="2017-02">2017.02</time> — 至今</p>
+            </div>
+            <p class="position">全栈工程师</p>
+            <p>负责园区管理、环境监测和城市治理系统的前后端开发，带领团队参与项目交付。</p>
+          </li>
+          <li>
+            <div class="job">
+              <h3>山西灏曼科技有限公司</h3>
+              <p class="period"><time datetime="2015-09">2015.09</time> — <time datetime="2017-02">2017.02</time></p>
+            </div>
+            <p class="position">前端工程师</p>
+            <p>负责 Web 页面开发和交互实现。</p>
+          </li>
+        </ol>
+      </section>
+      <section class="panel education" aria-labelledby="edu-title">
+        <h2 id="edu-title"><i class="pixel" aria-hidden="true"></i>教育背景<small lang="en">Education</small></h2>
+        <h3>太原工业学院<span>本科</span></h3>
+        <p class="period"><svg><use href="#date"/></svg><time datetime="2011-09">2011.09</time> — <time datetime="2015-06">2015.06</time></p>
+        <div class="campus" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="heading">
+        <h2 id="projects-title"><i class="pixel" aria-hidden="true"></i>项目经历<small lang="en">Projects</small></h2>
+        <div class="filters" role="group" aria-label="按项目类型筛选" hidden>
+          <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="enterprise" aria-pressed="false">企业项目</button>
+          <button data-filter="personal" aria-pressed="false">开源项目</button>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="panel project" data-kind="enterprise">
+          <div class="cover"></div>
+          <div class="info">
+            <h3>清徐智慧园区</h3>
+            <p>参与清徐经济开发区管理平台的前后端开发。平台覆盖安全生产、环保监测、应急处置和园区出入管理等业务。</p>
+            <ul><li>园区管理</li><li>安全生产</li><li>环保监测</li></ul>
+          </div>
+        </article>
+        <article class="panel project" data-kind="enterprise">
+          <div class="cover"></div>
+          <div class="info">
+            <h3>通州智慧环保</h3>
+            <p>参与环境监测与监管系统的前后端开发。系统汇集大气、水质和工业污染源数据，为环境监管和应急处置提供依据。</p>
+            <ul><li>物联网</li><li>环境监测</li><li>污染源监管</li></ul>
+          </div>
+        </article>
+        <article class="panel project" data-kind="enterprise">
+          <div class="cover"></div>
+          <div class="info">
+            <h3>东昌智慧城市</h3>
+            <p>参与城市综合应用平台的前后端开发。平台以智慧环保为核心，支持不同部门共享城市数据、协同处理业务。</p>
+            <ul><li>城市治理</li><li>数据共享</li><li>业务协同</li></ul>
+          </div>
+        </article>
+        <a class="panel project" data-kind="personal" href="https://github.com/weibegins/node-vue-element-app" rel="noopener" target="_blank">
+          <div class="cover"></div>
+          <div class="info">
+            <h3>资金收支管理系统<svg><use href="#out"/></svg></h3>
+            <p>用 Vue 和 Element UI 实现收支录入、日期筛选和分页查询。通过 Express 提供数据接口，使用 JWT 验证用户身份。</p>
+            <ul><li>Vue</li><li>Node.js</li><li>MongoDB</li></ul>
+          </div>
+        </a>
+        <a class="panel project" data-kind="personal" href="https://github.com/weibegins/vant3-vue3-app" rel="noopener" target="_blank">
+          <div class="cover"></div>
+          <div class="info">
+            <h3>移动端应用脚手架<svg><use href="#out"/></svg></h3>
+            <p>用 Vue 3、Vant 和 Vite 搭建移动端项目模板。把路由、状态管理与请求封装整合到模板中，供新项目复用。</p>
+            <ul><li>Vue 3</li><li>Vant</li><li>Vite</li></ul>
+          </div>
+        </a>
+        <a class="panel project" data-kind="personal" href="https://github.com/weibegins/map-cloud-demo" rel="noopener" target="_blank">
+          <div class="cover"></div>
+          <div class="info">
+            <h3>污染云图可视化<svg><use href="#out"/></svg></h3>
+            <p>在百度地图和高德地图上叠加污染云图。通过经纬度界定图层范围，方便对照实际地理位置查看污染分布。</p>
+            <ul><li>JavaScript</li><li>百度地图</li><li>高德地图</li></ul>
+          </div>
+        </a>
+      </div>
+      <a class="more" href="https://github.com/weibegins?tab=repositories" rel="noopener" target="_blank"><svg><use href="#github"/></svg>更多开源项目<svg class="arrow"><use href="#out"/></svg></a>
+    </section>
+
+    <section id="skills" class="panel" aria-labelledby="skills-title">
+      <h2 id="skills-title"><i class="pixel" aria-hidden="true"></i>技术栈<small lang="en">Tech stack</small></h2>
+      <div class="skills">
         <article>
           <h3><i aria-hidden="true"></i>前端开发</h3>
-          <ul><li>Vue 3</li><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Vite</li></ul>
+          <ul><li>Vue 3</li><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Vite</li><li>Webpack</li><li>ESLint</li></ul>
         </article>
         <article>
           <h3><i aria-hidden="true"></i>多端开发</h3>
           <ul><li>微信小程序</li><li>HarmonyOS</li><li>移动端 H5</li><li>Vant</li></ul>
         </article>
         <article>
-          <h3><i aria-hidden="true"></i>后端开发</h3>
-          <ul><li>Node.js</li><li>Go (Golang)</li><li>Express</li><li>Koa</li><li>JWT</li></ul>
+          <h3><i aria-hidden="true"></i>后端与应用</h3>
+          <ul><li>Node.js</li><li>Go</li><li>Express</li><li>Koa</li><li>JWT</li><li>AI 应用开发</li></ul>
         </article>
         <article>
-          <h3><i aria-hidden="true"></i>数据库与工具</h3>
-          <ul><li>MySQL</li><li>MongoDB</li><li>Git</li><li>Webpack</li><li>ESLint</li></ul>
+          <h3><i aria-hidden="true"></i>数据与部署</h3>
+          <ul><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Docker</li><li>Linux</li><li>Nginx</li><li>Git</li></ul>
         </article>
       </div>
     </section>
 
-    <section id="projects" class="wrap block">
-      <div class="title-row">
-        <h2>精选项目 <small>PROJECTS</small></h2>
-        <a class="more" href="https://github.com/weibegins?tab=repositories" rel="noopener" target="_blank">全部项目 <svg class="arrow"><use href="#out"/></svg></a>
-      </div>
-      <div class="grid projects">
-        <a href="https://github.com/weibegins/node-vue-element-app" rel="noopener" target="_blank">
-          <div class="cover"></div>
-          <article>
-            <h3>资金收支管理系统 <svg><use href="#out"/></svg></h3>
-            <p>用 Vue 和 Element UI 实现收支录入、日期筛选和分页查询。通过 Express 提供数据接口，使用 JWT 验证用户身份。</p>
-            <ul><li>Vue</li><li>Node.js</li><li>MongoDB</li></ul>
-          </article>
-        </a>
-        <a href="https://github.com/weibegins/vant3-vue3-app" rel="noopener" target="_blank">
-          <div class="cover"></div>
-          <article>
-            <h3>移动端应用脚手架 <svg><use href="#out"/></svg></h3>
-            <p>基于 Vue 3、Vant 和 Vite 搭建移动端项目模板。整合路由、状态管理与请求封装，供新项目复用。</p>
-            <ul><li>Vue 3</li><li>Vant</li><li>Vite</li></ul>
-          </article>
-        </a>
-        <a href="https://github.com/weibegins/map-cloud-demo" rel="noopener" target="_blank">
-          <div class="cover"></div>
-          <article>
-            <h3>污染云图可视化 <svg><use href="#out"/></svg></h3>
-            <p>在百度地图和高德地图上叠加污染云图。用经纬度界定图层范围，让用户能对照实际地理位置查看污染分布。</p>
-            <ul><li>JavaScript</li><li>百度地图</li><li>高德地图</li></ul>
-          </article>
-        </a>
-      </div>
-    </section>
-
-    <section id="contact" class="wrap block">
-      <h2>联系我 <small>CONTACT</small></h2>
-      <div class="grid contacts">
+    <section id="contact" class="panel" aria-labelledby="contact-title">
+      <h2 id="contact-title"><i class="pixel" aria-hidden="true"></i>联系我<small lang="en">Contact</small></h2>
+      <dl class="details">
+        <div><dt>出生年月</dt><dd><time datetime="1990-07">1990 年 7 月</time></dd></div>
+        <div><dt>求职岗位</dt><dd>全栈开发工程师</dd></div>
+        <div><dt>期望城市</dt><dd>山西太原</dd></div>
+        <div><dt>到岗时间</dt><dd>一个月</dd></div>
+      </dl>
+      <div class="contacts">
         <div><a href="mailto:18234091311@163.com"><svg><use href="#mail"/></svg>18234091311@163.com</a><button aria-label="复制邮箱"><svg><use href="#copy"/></svg></button></div>
         <div><a href="tel:18234091311"><svg><use href="#phone"/></svg>18234091311</a><button aria-label="复制电话"><svg><use href="#copy"/></svg></button></div>
         <div><a href="https://github.com/weibegins" rel="noopener" target="_blank"><svg><use href="#github"/></svg>github.com/weibegins<svg class="arrow"><use href="#out"/></svg></a></div>
@@ -128,8 +205,7 @@
   </main>
   <footer class="wrap">
     <span>© 2026 王伟 · WeiBegins</span>
-    <a class="online" href="https://weibegins.github.io/">weibegins.github.io</a>
-    <a class="top" href="#home">回到顶部 <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    <a href="#home">回到顶部 <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
   <div role="status" id="notice"></div>
 </body>

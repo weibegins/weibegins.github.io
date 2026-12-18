@@ -19,11 +19,16 @@ theme.addEventListener('click', () => {
 
 function openMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
+  menu.querySelector('use').setAttribute('href', open ? '#close' : '#bars');
   header.classList.toggle('open', open);
 }
-menu.addEventListener('click', () => openMenu(!header.classList.contains('open')));
+menu.addEventListener('click', event => {
+  const open = !header.classList.contains('open');
+  openMenu(open);
+  if (open && event.detail === 0) links[0].focus();
+});
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) openMenu(false);
+  if (header.classList.contains('open') && !menu.contains(event.target)) openMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && header.classList.contains('open')) {
@@ -31,21 +36,38 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-header.addEventListener('focusout', event => {
-  if (!header.contains(event.relatedTarget)) openMenu(false);
+document.addEventListener('focusin', event => {
+  if (header.classList.contains('open') && !header.contains(event.target)) openMenu(false);
+});
+matchMedia('(max-width: 850px)').addEventListener('change', () => openMenu(false));
+
+const filters = document.querySelector('.filters');
+const projects = document.querySelectorAll('.project');
+filters.hidden = false;
+filters.addEventListener('click', event => {
+  const selected = event.target.closest('button');
+  if (!selected) return;
+  const type = selected.dataset.filter;
+  filters.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button === selected));
+  });
+  projects.forEach(project => {
+    project.hidden = type !== 'all' && project.dataset.kind !== type;
+  });
+  updateNav();
 });
 
 function updateNav() {
-  header.classList.toggle('fixed', scrollY > 20);
   const atEnd = scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 3;
-  const selected = links.findIndex(link => link.hash === location.hash);
+  const selected = links.findIndex((link, i) =>
+    link.hash === location.hash && pages[i].getBoundingClientRect().top >= header.offsetHeight - 1);
   const index = atEnd
-    ? (selected >= 2 ? selected : pages.length - 1)
+    ? (selected >= 0 ? selected : pages.length - 1)
     : pages.reduce((current, page, i) =>
       page.getBoundingClientRect().top < header.offsetHeight + 55 ? i : current, 0);
   links.forEach((link, i) => {
-    if (index === i) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+    if (index === i && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+    if (index !== i) link.removeAttribute('aria-current');
   });
 }
 updateNav();
