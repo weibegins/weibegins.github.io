@@ -14,8 +14,8 @@
       if (localStorage.getItem('theme') === 'night') document.documentElement.dataset.theme = 'night';
     } catch {}
   </script>
-  <link rel="stylesheet" href="resume.css?v=2">
-  <script defer src="resume.js?v=2"></script>
+  <link rel="stylesheet" href="resume.css?v=3">
+  <script defer src="resume.js?v=3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -25,6 +25,8 @@
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 3 3 5-5 5 5"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="M3 4a2 2 0 0 1 2-2h3l2 6-3 2c1 3 4 6 7 7l2-3 6 2v3a2 2 0 0 1-2 2C11 21 3 13 3 4Z"/></symbol>
@@ -109,11 +111,27 @@
         <h2 id="projects-title"><i class="pixel" aria-hidden="true"></i>项目经历<small lang="en">Projects</small></h2>
         <div class="filters" role="group" aria-label="按项目类型筛选" hidden>
           <button data-filter="all" aria-pressed="true">全部</button>
+          <button data-filter="personal" aria-pressed="false">个人项目</button>
           <button data-filter="enterprise" aria-pressed="false">企业项目</button>
-          <button data-filter="personal" aria-pressed="false">开源项目</button>
+          <button data-filter="opensource" aria-pressed="false">开源项目</button>
         </div>
       </div>
       <div class="projects">
+        <article class="panel project ledger" id="family-ledger" data-kind="personal">
+          <div class="ledger-preview">
+            <img src="assets/family-ledger/preview.webp" width="998" height="770" loading="lazy" alt="家庭记账小程序的收支分类、账本首页和预算管理界面">
+          </div>
+          <div class="info">
+            <h3>家庭记账</h3>
+            <ul aria-label="支持平台"><li>微信小程序</li><li>鸿蒙应用</li><li>Web 端</li></ul>
+            <p>全家共用一本账，按成员和分类查看每月收支。可设置月度和年度预算，接近上限时自动提醒。支持导入账单和导出 Excel。</p>
+            <div class="ledger-links">
+              <a class="button primary" href="https://bywei.pages.dev/" target="_blank" rel="noopener">访问 Web 端<svg><use href="#out"/></svg></a>
+              <a class="button secondary" href="assets/family-ledger/demo.mp4" aria-haspopup="dialog" aria-controls="ledger-demo"><svg><use href="#play"/></svg>演示视频</a>
+              <a class="overview" href="assets/family-ledger/overview.png" target="_blank" rel="noopener"><svg><use href="#photo"/></svg>功能总览</a>
+            </div>
+          </div>
+        </article>
         <article class="panel project" data-kind="enterprise">
           <div class="cover"></div>
           <div class="info">
@@ -123,7 +141,7 @@
           </div>
         </article>
         <article class="panel project" data-kind="enterprise">
-          <div class="cover"></div>
+          <div class="cover center"></div>
           <div class="info">
             <h3>通州智慧环保</h3>
             <p>参与环境监测与监管系统的前后端开发。系统汇集大气、水质和工业污染源数据，为环境监管和应急处置提供依据。</p>
@@ -131,14 +149,14 @@
           </div>
         </article>
         <article class="panel project" data-kind="enterprise">
-          <div class="cover"></div>
+          <div class="cover right"></div>
           <div class="info">
             <h3>东昌智慧城市</h3>
             <p>参与城市综合应用平台的前后端开发。平台以智慧环保为核心，支持不同部门共享城市数据、协同处理业务。</p>
             <ul><li>城市治理</li><li>数据共享</li><li>业务协同</li></ul>
           </div>
         </article>
-        <a class="panel project" data-kind="personal" href="https://github.com/weibegins/node-vue-element-app" rel="noopener" target="_blank">
+        <a class="panel project" data-kind="opensource" href="https://github.com/weibegins/node-vue-element-app" rel="noopener" target="_blank">
           <div class="cover"></div>
           <div class="info">
             <h3>资金收支管理系统<svg><use href="#out"/></svg></h3>
@@ -146,16 +164,16 @@
             <ul><li>Vue</li><li>Node.js</li><li>MongoDB</li></ul>
           </div>
         </a>
-        <a class="panel project" data-kind="personal" href="https://github.com/weibegins/vant3-vue3-app" rel="noopener" target="_blank">
-          <div class="cover"></div>
+        <a class="panel project" data-kind="opensource" href="https://github.com/weibegins/vant3-vue3-app" rel="noopener" target="_blank">
+          <div class="cover center"></div>
           <div class="info">
             <h3>移动端应用脚手架<svg><use href="#out"/></svg></h3>
             <p>用 Vue 3、Vant 和 Vite 搭建移动端项目模板。把路由、状态管理与请求封装整合到模板中，供新项目复用。</p>
             <ul><li>Vue 3</li><li>Vant</li><li>Vite</li></ul>
           </div>
         </a>
-        <a class="panel project" data-kind="personal" href="https://github.com/weibegins/map-cloud-demo" rel="noopener" target="_blank">
-          <div class="cover"></div>
+        <a class="panel project" data-kind="opensource" href="https://github.com/weibegins/map-cloud-demo" rel="noopener" target="_blank">
+          <div class="cover right"></div>
           <div class="info">
             <h3>污染云图可视化<svg><use href="#out"/></svg></h3>
             <p>在百度地图和高德地图上叠加污染云图。通过经纬度界定图层范围，方便对照实际地理位置查看污染分布。</p>
@@ -207,6 +225,13 @@
     <span>© 2026 王伟 · WeiBegins</span>
     <a href="#home">回到顶部 <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
+  <dialog id="ledger-demo" aria-labelledby="demo-title">
+    <div class="demo-bar">
+      <h3 id="demo-title">家庭记账小程序 · 功能演示</h3>
+      <form method="dialog"><button aria-label="关闭演示" autofocus><svg><use href="#close"/></svg></button></form>
+    </div>
+    <video controls playsinline preload="none" aria-labelledby="demo-title"></video>
+  </dialog>
   <div role="status" id="notice"></div>
 </body>
 </html>

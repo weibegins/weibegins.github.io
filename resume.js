@@ -57,6 +57,21 @@ filters.addEventListener('click', event => {
   updateNav();
 });
 
+const demo = document.getElementById('ledger-demo');
+const demoLink = document.querySelector('[aria-controls="ledger-demo"]');
+const video = demo.querySelector('video');
+demoLink.addEventListener('click', event => {
+  if (!demo.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (!video.src) video.src = demoLink.href;
+  demo.showModal();
+  video.play().catch(() => { /* Playback can still be started with the video controls. */ });
+});
+demo.addEventListener('close', () => video.pause());
+demo.addEventListener('click', event => {
+  if (event.target === demo) demo.close();
+});
+
 function updateNav() {
   const atEnd = scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 3;
   const selected = links.findIndex((link, i) =>
