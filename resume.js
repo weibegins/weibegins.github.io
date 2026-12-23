@@ -44,17 +44,24 @@ matchMedia('(max-width: 850px)').addEventListener('change', () => openMenu(false
 const filters = document.querySelector('.filters');
 const projects = document.querySelectorAll('.project');
 filters.hidden = false;
-filters.addEventListener('click', event => {
-  const selected = event.target.closest('button');
-  if (!selected) return;
-  const type = selected.dataset.filter;
+function filterProjects(type) {
   filters.querySelectorAll('button').forEach(button => {
-    button.setAttribute('aria-pressed', String(button === selected));
+    button.setAttribute('aria-pressed', String(button.dataset.filter === type));
   });
   projects.forEach(project => {
     project.hidden = type !== 'all' && project.dataset.kind !== type;
   });
   updateNav();
+}
+filters.addEventListener('click', event => {
+  const selected = event.target.closest('button');
+  if (selected) filterProjects(selected.dataset.filter);
+});
+// Reveal a filtered-out project before the browser follows its fragment link.
+document.querySelectorAll('.highlights a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (document.querySelector(link.hash).hidden) filterProjects('all');
+  });
 });
 
 const demo = document.getElementById('ledger-demo');

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>王伟 · 全栈开发工程师 | WeiBegins</title>
-  <meta name="description" content="王伟，常驻山西太原的全栈开发工程师。在罗克佳华参与智慧园区、智慧环保和智慧城市项目，具备团队管理、独立开发、服务器部署和 AI 应用开发经验。">
+  <meta name="description" content="王伟，山西太原的全栈开发工程师。参与 AI微精灵企业智能体平台和清徐智慧园区开发，曾带领 14 人研发团队，独立开发并上线家庭记账微信小程序、鸿蒙应用和 Web 端。">
   <link rel="canonical" href="https://weibegins.github.io/">
   <meta property="og:title" content="王伟 · 全栈开发工程师">
   <meta property="og:image" content="https://weibegins.github.io/day.png">
@@ -14,8 +14,8 @@
       if (localStorage.getItem('theme') === 'night') document.documentElement.dataset.theme = 'night';
     } catch {}
   </script>
-  <link rel="stylesheet" href="resume.css?v=3">
-  <script defer src="resume.js?v=3"></script>
+  <link rel="stylesheet" href="resume.css?v=6">
+  <script defer src="resume.js?v=4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -45,7 +45,7 @@
         <a href="#home" aria-current="location">首页</a>
         <a href="#experience">个人履历</a>
         <a href="#projects">项目经历</a>
-        <a href="#skills">技术栈</a>
+        <a href="#skills">技术能力</a>
         <a href="#contact">联系我</a>
       </nav>
       <div class="actions">
@@ -65,10 +65,10 @@
         <p class="role">全栈开发工程师<span lang="en">Full Stack Developer</span></p>
         <ul class="facts">
           <li><svg><use href="#pin"/></svg>山西 · 太原</li>
-          <li><svg><use href="#case"/></svg>12 年开发经验</li>
+          <li><svg><use href="#case"/></svg>11 年以上开发经验</li>
           <li><i></i>在职，一个月可到岗</li>
         </ul>
-        <p class="bio">我在罗克佳华开发智慧园区、智慧环保和智慧城市应用。<br>带过研发团队，也能独立完成产品开发和服务器部署。</p>
+        <p class="bio">我在罗克佳华开发智能体和园区应用，曾带领 <strong>14 人研发团队</strong>。<br>独立开发的<span>「家庭记账」</span>已在微信小程序、鸿蒙和 Web 上线。</p>
         <div class="buttons">
           <a class="button primary" href="Wang-Wei.pdf" download="王伟-全栈开发工程师.pdf"><svg><use href="#download"/></svg>下载简历</a>
           <a class="button secondary" href="#contact"><svg><use href="#mail"/></svg>联系我</a>
@@ -82,11 +82,21 @@
         <ol class="timeline">
           <li>
             <div class="job">
-              <h3>罗克佳华科技集团股份有限公司</h3>
+              <h3>罗克佳华科技集团股份有限公司<span class="award">获评“优秀工程师”</span></h3>
               <p class="period"><time datetime="2017-02">2017.02</time> — 至今</p>
             </div>
-            <p class="position">全栈工程师</p>
-            <p>负责园区管理、环境监测和城市治理系统的前后端开发，带领团队参与项目交付。</p>
+            <div class="stage">
+              <h4 class="position">全栈开发工程师<span>2025 年后</span></h4>
+              <p>使用 Vue 3 和 React 开发企业应用，参与「AI微精灵」的智能体定制与知识库接入。<br class="print-only">使用 Go 和 Node.js 开发后端服务，通过 MySQL 存储和查询业务数据。</p>
+            </div>
+            <div class="stage">
+              <h4 class="position">研发工程师 → 研发经理<span>2020 — 2025 年</span></h4>
+              <p>带领 14 人团队（13 名前端工程师、1 名 GIS 工程师），负责招聘、绩效考核和开发规范制定。<br class="print-only">评审产品原型，确定前端技术方案，拆分开发任务，组织代码评审和上线验收。</p>
+            </div>
+            <div class="stage">
+              <h4 class="position">研发工程师<span>2020 年前</span></h4>
+              <p>参与通州、东昌智慧环保业务系统开发，负责前端页面与监测数据大屏。</p>
+            </div>
           </li>
           <li>
             <div class="job">
@@ -97,6 +107,12 @@
             <p>负责 Web 页面开发和交互实现。</p>
           </li>
         </ol>
+      </section>
+      <section class="panel highlights" aria-labelledby="highlights-title">
+        <h2 id="highlights-title"><i class="pixel" aria-hidden="true"></i>精选项目<small lang="en">Highlights</small></h2>
+        <a href="#ai-agent"><span>AI微精灵<em>智能体定制 · 知识库与 MCP 工具</em></span><svg><use href="#out"/></svg></a>
+        <a href="#qingxu"><span>清徐智慧园区<em>四个业务模块 · Vue 3 + Go</em></span><svg><use href="#out"/></svg></a>
+        <a href="#family-ledger"><span>家庭记账<em>三端独立开发上线 · AI 账单识别</em></span><svg><use href="#out"/></svg></a>
       </section>
       <section class="panel education" aria-labelledby="edu-title">
         <h2 id="edu-title"><i class="pixel" aria-hidden="true"></i>教育背景<small lang="en">Education</small></h2>
@@ -117,50 +133,90 @@
         </div>
       </div>
       <div class="projects">
+        <h2 class="print-only enterprise-title">企业项目<small lang="en">Enterprise projects</small></h2>
+        <article class="panel project agent" id="ai-agent" data-kind="enterprise" aria-labelledby="agent-title">
+          <div class="info">
+            <h3 id="agent-title">AI微精灵<span class="project-role">企业智能体平台 · 前端开发</span></h3>
+            <div class="agent-meta">
+              <span class="period"><time datetime="2026-08">2026.08</time> — 至今</span>
+              <a href="https://agent.rkiot.com/" target="_blank" rel="noopener">访问平台<svg class="arrow"><use href="#out"/></svg></a>
+            </div>
+            <ul aria-label="项目技术"><li>React 18</li><li>TypeScript</li><li>Ant Design</li><li>React Query</li><li>MCP</li></ul>
+            <p>平台支持定时或按事件触发任务，通过 SSE 流式展示回答，部分智能体支持断线续传。</p>
+            <dl class="features">
+              <div><dt>智能体定制</dt><dd>参与定制向导开发，支持配置系统提示词、订阅和挂载组织知识库、接入 MCP 工具。</dd></div>
+              <div><dt>数据集审批</dt><dd>开发数据集检索、申请与审批功能，待审批和已处理记录独立分页，避免重复请求。</dd></div>
+              <div><dt>任务推送</dt><dd>为 PC 和 H5 封装推送选人组件，支持按部门或群组批量选择、去重和回显。</dd></div>
+              <div><dt>组织与用量</dt><dd>实现邀请注册和组织切换，按智能体展示近 7 天的对话次数、用量和订阅状态。</dd></div>
+            </dl>
+          </div>
+          <div class="agent-art" aria-hidden="true"></div>
+        </article>
+        <h2 class="print-only">个人作品<small lang="en">Personal project</small></h2>
         <article class="panel project ledger" id="family-ledger" data-kind="personal">
           <div class="ledger-preview">
             <img src="assets/family-ledger/preview.webp" width="998" height="770" loading="lazy" alt="家庭记账小程序的收支分类、账本首页和预算管理界面">
           </div>
           <div class="info">
-            <h3>家庭记账</h3>
-            <ul aria-label="支持平台"><li>微信小程序</li><li>鸿蒙应用</li><li>Web 端</li></ul>
-            <p>全家共用一本账，按成员和分类查看每月收支。可设置月度和年度预算，接近上限时自动提醒。支持导入账单和导出 Excel。</p>
+            <h3>家庭记账<span class="project-role">独立开发</span></h3>
+            <ul aria-label="客户端技术"><li>原生微信小程序</li><li>鸿蒙原生应用 · ArkTS</li><li>React Web 端</li></ul>
+            <div class="release"><time datetime="2026-08">2026 年 8 月开始开发</time><span>三端均已上线</span></div>
+            <p>使用微信云函数和云数据库开发共享账本，支持按家庭成员和分类统计收支。<br class="print-only">可设置月度和年度预算，支出接近上限时自动提醒。</p>
+            <dl class="features">
+              <div><dt>成员权限</dt><dd>各家庭的账本相互独立，按管理员、普通成员和只读成员区分操作权限。</dd></div>
+              <div><dt>变更追踪</dt><dd>记录操作人和修改前后的字段值。误删的账单可在 30 天内恢复，按原日期重新计入收支。</dd></div>
+              <div><dt>AI 识别</dt><dd>接入微信图片识别服务，从照片或长截图提取账单，导入前可逐笔核对、修改。</dd></div>
+              <div><dt>批量导入</dt><dd>支持 Excel、CSV 和 PDF 等格式，每个文件最多 1,000 条账单，可导出 Excel。</dd></div>
+            </dl>
             <div class="ledger-links">
               <a class="button primary" href="https://bywei.pages.dev/" target="_blank" rel="noopener">访问 Web 端<svg><use href="#out"/></svg></a>
               <a class="button secondary" href="assets/family-ledger/demo.mp4" aria-haspopup="dialog" aria-controls="ledger-demo"><svg><use href="#play"/></svg>演示视频</a>
               <a class="overview" href="assets/family-ledger/overview.png" target="_blank" rel="noopener"><svg><use href="#photo"/></svg>功能总览</a>
+              <a class="print-only" href="https://weibegins.github.io/assets/family-ledger/demo.mp4">小程序演示</a>
+              <a class="print-only" href="https://weibegins.github.io/assets/family-ledger/overview.png">功能总览</a>
             </div>
           </div>
         </article>
-        <article class="panel project" data-kind="enterprise">
+        <article class="panel project" id="qingxu" data-kind="enterprise">
           <div class="cover"></div>
           <div class="info">
-            <h3>清徐智慧园区</h3>
-            <p>参与清徐经济开发区管理平台的前后端开发。平台覆盖安全生产、环保监测、应急处置和园区出入管理等业务。</p>
-            <ul><li>园区管理</li><li>安全生产</li><li>环保监测</li></ul>
+            <h3>清徐智慧园区<span class="project-role">全栈开发</span></h3>
+            <div class="release"><span>2022 — 2026 年</span><span>已上线，服务园区内多家企业</span></div>
+            <p>负责特殊作业、双重预防机制、承包商管理和组织架构管理四个模块的前后端开发。</p>
+            <p class="case">在特殊作业审批中，按作业类型和审批状态动态控制必填项及可编辑范围，提交时校验表单。</p>
+            <ul><li>Vue 3</li><li>Go</li><li>MySQL</li></ul>
           </div>
         </article>
         <article class="panel project" data-kind="enterprise">
           <div class="cover center"></div>
           <div class="info">
             <h3>通州智慧环保</h3>
-            <p>参与环境监测与监管系统的前后端开发。系统汇集大气、水质和工业污染源数据，为环境监管和应急处置提供依据。</p>
-            <ul><li>物联网</li><li>环境监测</li><li>污染源监管</li></ul>
+            <p>开发环保监管业务页面和监测大屏，集中展示大气、水质和工业污染源监测数据。</p>
+            <ul><li>监测大屏</li><li>环境监测</li><li>污染源监管</li></ul>
           </div>
         </article>
         <article class="panel project" data-kind="enterprise">
           <div class="cover right"></div>
           <div class="info">
             <h3>东昌智慧城市</h3>
-            <p>参与城市综合应用平台的前后端开发。平台以智慧环保为核心，支持不同部门共享城市数据、协同处理业务。</p>
-            <ul><li>城市治理</li><li>数据共享</li><li>业务协同</li></ul>
+            <p>为城市综合平台开发智慧环保业务页面和数据大屏，供多个部门共享环境监测数据。</p>
+            <ul><li>城市治理</li><li>大屏可视化</li><li>信息共享</li></ul>
           </div>
         </article>
+        <h2 class="print-only open-title">开源项目<small lang="en">Open source</small></h2>
+        <a class="panel project" data-kind="opensource" href="https://github.com/weibegins/map-cloud-demo" rel="noopener" target="_blank">
+          <div class="cover right"></div>
+          <div class="info">
+            <h3>污染云图可视化<svg><use href="#out"/></svg></h3>
+            <p>用经纬度界定图层范围，在百度地图和高德地图上叠加污染云图，展示污染物的空间分布。</p>
+            <ul><li>JavaScript</li><li>百度地图</li><li>高德地图</li></ul>
+          </div>
+        </a>
         <a class="panel project" data-kind="opensource" href="https://github.com/weibegins/node-vue-element-app" rel="noopener" target="_blank">
           <div class="cover"></div>
           <div class="info">
             <h3>资金收支管理系统<svg><use href="#out"/></svg></h3>
-            <p>用 Vue 和 Element UI 实现收支录入、日期筛选和分页查询。通过 Express 提供数据接口，使用 JWT 验证用户身份。</p>
+            <p>用 Vue 和 Element UI 实现收支录入与分页查询，用 Express 提供接口、JWT 验证身份。</p>
             <ul><li>Vue</li><li>Node.js</li><li>MongoDB</li></ul>
           </div>
         </a>
@@ -168,16 +224,8 @@
           <div class="cover center"></div>
           <div class="info">
             <h3>移动端应用脚手架<svg><use href="#out"/></svg></h3>
-            <p>用 Vue 3、Vant 和 Vite 搭建移动端项目模板。把路由、状态管理与请求封装整合到模板中，供新项目复用。</p>
+            <p>基于 Vue 3、Vant 和 Vite 搭建移动端模板，封装路由、状态管理和网络请求，供新项目复用。</p>
             <ul><li>Vue 3</li><li>Vant</li><li>Vite</li></ul>
-          </div>
-        </a>
-        <a class="panel project" data-kind="opensource" href="https://github.com/weibegins/map-cloud-demo" rel="noopener" target="_blank">
-          <div class="cover right"></div>
-          <div class="info">
-            <h3>污染云图可视化<svg><use href="#out"/></svg></h3>
-            <p>在百度地图和高德地图上叠加污染云图。通过经纬度界定图层范围，方便对照实际地理位置查看污染分布。</p>
-            <ul><li>JavaScript</li><li>百度地图</li><li>高德地图</li></ul>
           </div>
         </a>
       </div>
@@ -185,23 +233,37 @@
     </section>
 
     <section id="skills" class="panel" aria-labelledby="skills-title">
-      <h2 id="skills-title"><i class="pixel" aria-hidden="true"></i>技术栈<small lang="en">Tech stack</small></h2>
+      <h2 id="skills-title"><i class="pixel" aria-hidden="true"></i>技术能力<small lang="en">Skills</small></h2>
       <div class="skills">
         <article>
-          <h3><i aria-hidden="true"></i>前端开发</h3>
-          <ul><li>Vue 3</li><li>React</li><li>TypeScript</li><li>JavaScript</li><li>Vite</li><li>Webpack</li><li>ESLint</li></ul>
+          <h3><i aria-hidden="true"></i>前端工程化</h3>
+          <p>基于 Ant Design 开发 <strong>iep-ui</strong> 组件库，封装可在业务页面复用的界面组件。</p>
+          <ul><li>Vue 3</li><li>React 18/19</li><li>TypeScript</li><li>JavaScript</li><li>Vite</li><li>Webpack</li><li>ESLint</li></ul>
         </article>
         <article>
-          <h3><i aria-hidden="true"></i>多端开发</h3>
-          <ul><li>微信小程序</li><li>HarmonyOS</li><li>移动端 H5</li><li>Vant</li></ul>
+          <h3><i class="server" aria-hidden="true"></i>后端开发</h3>
+          <p>用 Gin 开发 Go 微服务，通过 GORM 读写 MySQL，用 Express 开发 Node.js 接口。</p>
+          <ul><li>Go (Golang)</li><li>Gin</li><li>GORM</li><li>Node.js</li><li>Express</li><li>Koa</li><li>JWT</li></ul>
         </article>
         <article>
-          <h3><i aria-hidden="true"></i>后端与应用</h3>
-          <ul><li>Node.js</li><li>Go</li><li>Express</li><li>Koa</li><li>JWT</li><li>AI 应用开发</li></ul>
+          <h3><i class="map" aria-hidden="true"></i>GIS 与可视化</h3>
+          <p>基于 maptalks 开发 <strong>iep-map</strong> 地图组件，用 ECharts 展示环境监测数据。</p>
+          <ul><li>maptalks</li><li>Leaflet</li><li>高德地图</li><li>百度地图</li><li>ECharts</li></ul>
         </article>
         <article>
-          <h3><i aria-hidden="true"></i>数据与部署</h3>
-          <ul><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Docker</li><li>Linux</li><li>Nginx</li><li>Git</li></ul>
+          <h3><i class="mobile" aria-hidden="true"></i>多端与 AI</h3>
+          <p>为智能体配置知识库和 MCP 工具，在家庭记账中接入微信图片识别，使用 Codex 辅助编程。</p>
+          <ul><li>微信小程序</li><li>HarmonyOS</li><li>ArkTS</li><li>移动端 H5</li><li>Vant</li><li>MCP</li><li>Codex</li></ul>
+        </article>
+        <article>
+          <h3><i class="database" aria-hidden="true"></i>数据与云服务</h3>
+          <p>用 MySQL 管理园区业务数据，通过微信云函数读写云数据库中的家庭账本。</p>
+          <ul><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>微信云函数</li><li>云数据库</li></ul>
+        </article>
+        <article>
+          <h3><i class="terminal" aria-hidden="true"></i>部署与运维</h3>
+          <p>使用 Jenkins 进行持续集成与交付，使用 Docker 和 Kubernetes 部署应用。</p>
+          <ul><li>Linux</li><li>Docker</li><li>Kubernetes (K8s)</li><li>Nginx</li><li>Jenkins</li><li>CI/CD</li><li>Git</li></ul>
         </article>
       </div>
     </section>
@@ -218,6 +280,7 @@
         <div><a href="mailto:18234091311@163.com"><svg><use href="#mail"/></svg>18234091311@163.com</a><button aria-label="复制邮箱"><svg><use href="#copy"/></svg></button></div>
         <div><a href="tel:18234091311"><svg><use href="#phone"/></svg>18234091311</a><button aria-label="复制电话"><svg><use href="#copy"/></svg></button></div>
         <div><a href="https://github.com/weibegins" rel="noopener" target="_blank"><svg><use href="#github"/></svg>github.com/weibegins<svg class="arrow"><use href="#out"/></svg></a></div>
+        <div class="print-only"><a href="https://weibegins.github.io/">weibegins.github.io</a></div>
       </div>
     </section>
   </main>

@@ -7,9 +7,11 @@
   <img src="./day.png" alt="湖畔的像素画，开发者和猫坐在山坡上，远处是雪山和森林">
 </picture>
 
-我是王伟，一名常驻山西太原的全栈开发工程师。这里记录了我的工作经历、教育背景和技术栈，也收录了我参与的智慧园区、智慧环保、智慧城市项目和个人作品。
+我是王伟，常驻山西太原的全栈开发工程师。在罗克佳华，我从研发工程师成长为研发经理，曾带领 13 名前端工程师和 1 名 GIS 工程师，目前专注于全栈开发。
 
-个人项目[家庭记账](https://weibegins.github.io/#family-ledger)支持微信小程序、鸿蒙应用和 [Web 端](https://bywei.pages.dev/)。项目卡片提供小程序演示视频和功能总览图。
+- [AI微精灵](https://agent.rkiot.com/)是企业智能体平台。我参与智能体定制、组织知识库和 MCP 工具接入，开发了数据集审批、任务推送选人和智能体用量分析等功能。[项目经历](https://weibegins.github.io/#ai-agent)
+- [清徐智慧园区](https://weibegins.github.io/#qingxu)已上线，服务园区内多家企业。我用 Vue 3、Go 和 MySQL 开发了特殊作业、双重预防机制、承包商管理和组织架构管理四个模块。
+- [家庭记账](https://weibegins.github.io/#family-ledger)是我从 2026 年 8 月开始独立开发的家庭共享账本。原生微信小程序、鸿蒙原生应用和 [React Web 端](https://bywei.pages.dev/)均已上线，支持微信图片识别和多人协作。
 
 ## 本地预览
 
@@ -33,4 +35,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 新增项目时，在 `index.html` 的 `.projects` 容器中复制一张同类卡片。个人项目使用 `data-kind="personal"`，企业项目使用 `data-kind="enterprise"`，开源项目使用 `data-kind="opensource"`。企业和开源项目封面分别取自 `work.png` 和 `projects.png`。默认显示左侧图，给 `.cover` 加上 `center` 或 `right` 可选择中间或右侧图。
 
-网页内容和 PDF 需要分别更新。可以用浏览器的打印功能将主页另存为 PDF，检查排版后替换 `Wang-Wei.pdf`。打印时会列出全部项目，不受当前筛选条件影响。
+网页和打印版共用 `index.html` 的正文。更新后用 Chrome 打印主页，选择 A4、100% 缩放，关闭浏览器自带的页眉和页脚。打印样式会显示全部项目，不受筛选和夜间模式影响。
+
+检查第一页的工作经历、技术能力和教育背景，第二页的企业项目、个人作品和开源项目。确认 PDF 中的中文可搜索，联系方式、演示视频和项目链接指向公开地址，再替换仓库根目录的 `Wang-Wei.pdf`。下载按钮直接提供该文件。
